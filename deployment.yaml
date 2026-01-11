@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bistro-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: bistro
+  template:
+    metadata:
+      labels:
+        app: bistro
+    spec:
+      containers:
+      - name: bistro-container
+        image: deepakm2024/static-website
+        ports:
+        - containerPort: 80
